@@ -7,14 +7,14 @@
 <img alt="HTML" src="https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white">
 <img alt="CSS" src="https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white">
 <img alt="JavaScript" src="https://img.shields.io/badge/Vanilla_JS-F7DF1E?logo=javascript&logoColor=black">
-</div>
+
 
 [Live game](https://omkhalane.github.io/tic.tac.toe/) · [Game modes](#game-modes) · [Local setup](#play) · [Development](#development) · [Report a bug](https://github.com/omkhalane/tic.tac.toe/issues)
 
 ![Grid 03 interface illustration](assets/preview.svg)
 
 *Illustrative interface preview, not a captured browser screenshot.*
-
+</div>
 ## Play
 
 **[Launch Tic Tac Toe in your browser](https://omkhalane.github.io/tic.tac.toe/)** — no download required.
