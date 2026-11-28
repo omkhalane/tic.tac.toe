@@ -9,7 +9,7 @@
 <img alt="JavaScript" src="https://img.shields.io/badge/Vanilla_JS-F7DF1E?logo=javascript&logoColor=black">
 
 
-[Live game](https://omkhalane.github.io/tic.tac.toe/) · [Game modes](#game-modes) · [Local setup](#play) · [Development](#development) · [Report a bug](https://github.com/omkhalane/tic.tac.toe/issues)
+[Live game](https://omkhalane.github.io/tic.tac.toe/) · [Game modes](#game-modes)  · [Development](#development) · [Report a bug](https://github.com/omkhalane/tic.tac.toe/issues)
 
 ![Grid 03 interface illustration](assets/preview.svg)
 
