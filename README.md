@@ -3,11 +3,13 @@
 <h1>GRID / 03</h1>
 <p><strong>Think ahead. Make your mark.</strong></p>
 <p>A modern, dependency-free Tic Tac Toe arcade with AI, local multiplayer, timed matches, daily puzzles and persistent progression.</p>
-<p><a href="#play">Play</a> · <a href="#game-modes">Game modes</a> · <a href="#development">Development</a></p>
+<p><a href="https://omkhalane.github.io/tic.tac.toe/"><strong>Play live ↗</strong></a></p>
 <img alt="HTML" src="https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white">
 <img alt="CSS" src="https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white">
 <img alt="JavaScript" src="https://img.shields.io/badge/Vanilla_JS-F7DF1E?logo=javascript&logoColor=black">
 </div>
+
+[Live game](https://omkhalane.github.io/tic.tac.toe/) · [Game modes](#game-modes) · [Local setup](#play) · [Development](#development) · [Report a bug](https://github.com/omkhalane/tic.tac.toe/issues)
 
 ![Grid 03 interface illustration](assets/preview.svg)
 
@@ -15,7 +17,9 @@
 
 ## Play
 
-Open the self-contained `index.html` in a modern browser or run a local static server:
+**[Launch Tic Tac Toe in your browser](https://omkhalane.github.io/tic.tac.toe/)** — no download required.
+
+For local development, open the self-contained `index.html` in a modern browser or run a local static server:
 
 ```sh
 git clone https://github.com/omkhalane/tic.tac.toe.git
@@ -23,7 +27,7 @@ cd tic.tac.toe
 python3 -m http.server 8000
 ```
 
-Visit http://localhost:8000. No installation, account, backend or API key required.
+Visit [localhost:8000](http://localhost:8000) after starting the local server. No installation, account, backend or API key required.
 
 ## Game modes
 
@@ -78,7 +82,7 @@ The tests cover winning lines, invalid moves, draws, tactical AI, exhaustive Leg
 
 ## Deployment
 
-Use GitHub Pages with **Settings → Pages → Deploy from a branch → main / (root)**. The app uses relative asset paths and does not need a build step.
+The game is published on [GitHub Pages](https://omkhalane.github.io/tic.tac.toe/) from `main` (root). See [deployment history](https://github.com/omkhalane/tic.tac.toe/deployments) and [automated checks](https://github.com/omkhalane/tic.tac.toe/actions). The published page is self-contained and requires no build step.
 
 ## Author
 
