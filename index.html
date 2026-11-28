@@ -1,41 +1,36 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Play a modern Tic Tac Toe game against four levels of computer opponents, from Easy to unbeatable Legend.">
-  <meta name="theme-color" content="#101114">
-  <title>Tic Tac Toe — Play the grid</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <script src="engine.js" defer></script>
-  <script src="script.js" defer></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111217"><meta name="description" content="Grid 03: a Tic Tac Toe arcade with AI, local multiplayer, timed rounds and daily puzzles.">
+<title>GRID 03 — Tic Tac Toe Arcade</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script><script defer src="arcade.js"></script><script defer src="script.js"></script>
 </head>
 <body>
-  <header class="top"><a class="brand" href="./" aria-label="Tic Tac Toe home"><img src="assets/favicon.svg" alt="" width="34" height="34"> GRID<span> / </span>03</a><a class="source" href="https://github.com/omkhalane/tic.tac.toe"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.87c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.45-1.11-1.45-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.58 9.58 0 0 1 12 6.83c.85 0 1.71.11 2.51.34 1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg> GitHub</a></header>
-  <main>
-    <section class="intro"><p class="eyebrow">THE CLASSIC / REIMAGINED</p><h1>Tic. Tac. <span>Toe.</span></h1><p>Three in a row. Four levels of challenge. One perfect move.</p></section>
-    <div class="layout">
-      <section class="panel settings" aria-labelledby="setup-title">
-        <p class="eyebrow">01 / SETUP</p><h2 id="setup-title">Your match</h2>
-        <form id="setup">
-          <label for="player-name">Player name <span class="optional">(optional)</span></label><input id="player-name" maxlength="24" placeholder="Player" autocomplete="off">
-          <label for="difficulty">Difficulty</label><select id="difficulty"><option value="easy">Easy — random moves</option><option value="medium">Medium — tactical</option><option value="hard">Hard — positional</option><option value="legend">Legend — minimax</option></select>
-          <p id="mode-hint" class="hint">A relaxed opponent for warming up.</p>
-          <button class="primary" type="submit">Start new match</button>
-        </form>
-        <hr><h3>How to play</h3><p class="hint">You are X and play first. Place three marks in a row, column or diagonal to win.</p>
-      </section>
-      <section class="panel arena" aria-labelledby="arena-title">
-        <div class="arena-head"><div><p class="eyebrow">02 / ARENA</p><h2 id="arena-title">The board</h2></div><span class="tag" id="mode-tag">Easy</span></div>
-        <p id="status" role="status" aria-live="polite">Start a match to play.</p>
-        <div id="board" class="board" role="group" aria-label="Tic Tac Toe board"></div>
-        <div class="actions"><button id="restart" type="button" disabled>New round</button><button id="reset" type="button" disabled>Reset match</button></div>
-      </section>
-      <section class="panel scores" aria-labelledby="score-title"><p class="eyebrow">03 / SCORE</p><h2 id="score-title">Match stats</h2><div class="score"><span class="mark x">X</span><div><strong id="player-display">Player</strong><small>Wins</small></div><b id="player-score">0</b></div><div class="score"><span class="mark o">O</span><div><strong>Computer</strong><small>Wins</small></div><b id="computer-score">0</b></div><div class="score"><span class="mark neutral">=</span><div><strong>Draws</strong><small>No winner</small></div><b id="draw-score">0</b></div><p class="hint">Scores are tracked for the current match.</p></section>
-    </div>
-    <noscript>JavaScript is required to play this game.</noscript>
-  </main>
-  <footer>Made by <a href="https://github.com/omkhalane">Om Khalane</a><span> / </span>HTML · CSS · JavaScript</footer>
-</body>
-</html>
+<header class="top"><a class="brand" href="./"><img src="assets/favicon.svg" width="36" height="36" alt=""><span>GRID<span class="accent">/</span>03<small>TIC TAC TOE ARCADE</small></span></a><nav aria-label="Utilities"><button id="sound" class="icon-btn" aria-pressed="false" title="Toggle sound">Sound off</button><label class="sr" for="theme">Color theme</label><select id="theme" aria-label="Color theme"><option value="night">Night</option><option value="light">Paper</option><option value="neon">Neon</option></select><a class="github" href="https://github.com/omkhalane/tic.tac.toe">GitHub ↗</a></nav></header>
+<main>
+<section class="hero"><div><p class="eyebrow"><span class="dot"></span> THE CLASSICS CLUB <span class="muted">/ 001</span></p><h1>Think ahead.<br><span class="accent">Make your mark.</span></h1><p>Small board. Big mind games. Find your next winning move.</p></div><div class="level-card"><div class="eyebrow">YOUR PROFILE <span id="level">LVL 01</span></div><strong id="xp">0 XP</strong><progress id="xp-progress" max="100" value="0" aria-label="Progress to next level"></progress><small id="xp-next">100 XP to next level</small></div></section>
+<div class="layout">
+<aside class="panel setup"><p class="eyebrow">01 / GAME MODES</p><h2>Choose your arena.</h2><form id="setup">
+<fieldset><legend>Opponent</legend><div class="choices"><label><input type="radio" name="mode" value="ai" checked><span><b>◉ &nbsp; vs AI</b><small>Solo play</small></span></label><label><input type="radio" name="mode" value="local"><span><b>◎ &nbsp; 2 players</b><small>Same device</small></span></label></div></fieldset>
+<label for="player-name">Your name</label><input id="player-name" maxlength="24" placeholder="Player 1" autocomplete="off">
+<div id="local-options" hidden><label for="opponent-name">Opponent name</label><input id="opponent-name" maxlength="24" placeholder="Player 2" autocomplete="off"></div>
+<div id="ai-options"><label for="difficulty">AI difficulty</label><select id="difficulty"><option value="easy">Easy · Rookie</option><option value="medium">Medium · Challenger</option><option value="hard">Hard · Strategist</option><option value="legend">Legend · Perfect play</option></select><p class="hint" id="mode-hint">Random legal moves.</p><label for="mark">Your mark</label><select id="mark"><option value="X">X · Play first</option><option value="O">O · Play second</option></select></div>
+<label for="format">Match format</label><select id="format"><option value="single">Classic · Single round</option><option value="best3">Series · First to 2 wins</option><option value="best5">Series · First to 3 wins</option><option value="blitz">Blitz · 10 seconds per turn</option></select>
+<button class="primary" type="submit">Start match <span>↗</span></button></form>
+<div class="daily-card"><p class="eyebrow">DAILY / BRAIN TEASER</p><h3>One move to win.</h3><p class="hint" id="daily-state">Find today's winning square. +25 XP.</p><button id="daily" type="button">Play daily puzzle →</button></div></aside>
+<section class="panel arena" aria-labelledby="arena-title"><div class="arena-head"><div><p class="eyebrow">02 / PLAYFIELD</p><h2 id="arena-title">The arena.</h2></div><span class="pill" id="mode-tag">Classic</span></div>
+<div class="duel"><div class="duelist" id="x-duel"><span class="symbol x">×</span><div><small>X PLAYER</small><strong id="x-name">Player 1</strong></div><b id="x-score">0</b></div><span class="versus">VS</span><div class="duelist" id="o-duel"><span class="symbol o">○</span><div><small>O PLAYER</small><strong id="o-name">Computer</strong></div><b id="o-score">0</b></div></div>
+<div class="status-row"><p id="status" role="status" aria-live="polite">Choose your mode and start a match.</p><span id="clock" hidden aria-label="Seconds remaining"></span></div>
+<progress id="timer-bar" max="100" value="100" aria-label="Turn time remaining" hidden></progress>
+<div id="board" class="board" role="group" aria-label="Tic Tac Toe board"></div>
+<div id="result" class="result" hidden><strong id="result-title"></strong><span id="result-detail"></span></div>
+<div class="actions"><button id="undo" type="button" disabled title="Undo last turn">↶ Undo</button><button id="hint" type="button" disabled>✦ Hint</button><button id="restart" type="button" disabled>Next round</button></div>
+<div class="board-foot"><span id="round-info">Round 1 · Draws 0</span><button id="reset" type="button" class="link-btn" disabled>End match</button></div><p class="hint keyboard">Keyboard: 1–9 to place a mark · arrow keys to navigate the board.</p><div id="confetti" aria-hidden="true"></div></section>
+<aside class="right"><section class="panel stats"><p class="eyebrow">03 / PROGRESS</p><h2>Your record.</h2><p class="hint">Lifetime AI rounds on this device.</p><div class="stat-grid"><div><small>WINS</small><b id="wins">0</b></div><div><small>LOSSES</small><b id="losses">0</b></div><div><small>DRAWS</small><b id="draws">0</b></div><div><small>WIN RATE</small><b id="rate">0%</b></div></div><div class="streak"><span>✷ Best win streak</span><b id="streak">0</b></div></section>
+<section class="panel achievements"><p class="eyebrow">04 / COLLECTION</p><h2>Achievements.</h2><div id="badges"></div></section></aside>
+</div>
+<section class="panel history"><div class="arena-head"><div><p class="eyebrow">05 / ACTIVITY</p><h2>Recent rounds.</h2></div><button class="link-btn" id="clear-history" type="button">Clear progress</button></div><div id="history"></div></section>
+<details class="rules"><summary>How to play & game rules</summary><p>Complete any row, column or diagonal. X always opens. In a series, draws do not count toward the target; the first player to the target wins. Blitz gives each side 10 seconds per turn; timeouts lose the round. Undo and hints are available in untimed regular rounds only. The daily puzzle rotates at midnight UTC and awards XP once per date. AI wins award 10–60 XP depending on difficulty; draws award 3 XP. All progress stays in this browser.</p></details>
+<noscript>This game requires JavaScript.</noscript></main><footer>GRID/03 <span>•</span> Built by <a href="https://github.com/omkhalane">Om Khalane</a> <span>•</span> No accounts. Just good games.</footer>
+</body></html>
