@@ -15,6 +15,7 @@
 
 *Illustrative interface preview, not a captured browser screenshot.*
 </div>
+
 ## Play
 
 **[Launch Tic Tac Toe in your browser](https://omkhalane.github.io/tic.tac.toe/)** — no download required.
