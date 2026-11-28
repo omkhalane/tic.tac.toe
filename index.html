@@ -3,34 +3,210 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#111217"><meta name="description" content="Grid 03: a Tic Tac Toe arcade with AI, local multiplayer, timed rounds and daily puzzles.">
-<title>GRID 03 — Tic Tac Toe Arcade</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
-<script defer src="engine.js"></script><script defer src="arcade.js"></script><script defer src="script.js"></script>
+<title>GRID 03 — Tic Tac Toe Arcade</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><!-- GRID:STYLE:START -->
+<style>
+*,*::before,*::after{box-sizing:border-box}[hidden]{display:none!important}
+:root{color-scheme:dark;--bg:#111217;--panel:#191b23;--surface:#21242e;--cell:#14161e;--line:#343845;--text:#f4f5fa;--muted:#b1b6c5;--accent:#c7f76b;--ink:#19220e;--o:#b8a8ff;--glow:#c7f76b20;--shadow:0 12px 40px #0002}
+:root[data-theme=light]{color-scheme:light;--bg:#eeeae0;--panel:#fffcf5;--surface:#eee9dc;--cell:#f6f1e7;--line:#d0c9bb;--text:#222729;--muted:#5b625e;--accent:#27744b;--ink:#fff;--o:#6846b6;--glow:#27744b20;--shadow:0 12px 40px #574b2010}
+:root[data-theme=neon]{--bg:#0a1020;--panel:#111b30;--surface:#172641;--cell:#0c162b;--line:#2e4264;--text:#edf8ff;--muted:#a4bed5;--accent:#54f5db;--ink:#07271f;--o:#ff98df;--glow:#54f5db22}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 65% 0,var(--glow),transparent 43%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}.top,main,footer{max-width:1320px;padding:20px 28px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:12px}.brand{display:flex;align-items:center;gap:10px;font-size:19px;letter-spacing:-.07em;font-weight:900;line-height:1.1}.brand small{display:block;font-size:8px;letter-spacing:.17em;color:var(--muted);margin-top:5px}.accent,.x{color:var(--accent)}.o{color:var(--o)}.muted,.hint,small{color:var(--muted)}nav{display:flex;align-items:center;gap:8px}.github{font-size:12px;padding:8px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(42px,6.6vw,82px);line-height:.98;letter-spacing:-.07em;font-weight:850;margin:12px 0 16px}h2{font-size:21px;letter-spacing:-.045em}h3{font-size:16px}.hero{display:flex;justify-content:space-between;align-items:end;gap:24px;padding:32px 0 34px}.hero>div>p:last-child{color:var(--muted)}.eyebrow{font-size:10px;letter-spacing:.17em;font-weight:800;color:var(--muted);margin:0 0 8px}.dot{display:inline-block;background:var(--accent);width:7px;height:7px;border-radius:50%;margin-right:5px;box-shadow:0 0 12px var(--accent)}.level-card{min-width:230px;padding:16px 20px;background:var(--panel);border:1px solid var(--line);border-radius:17px}.level-card .eyebrow{display:flex;justify-content:space-between;gap:12px}.level-card .eyebrow span{color:var(--accent)}.level-card strong{font-size:25px;display:block;letter-spacing:-.04em}progress{width:100%;height:6px;display:block;margin:8px 0;accent-color:var(--accent);border:0;border-radius:8px;overflow:hidden;background:var(--surface)}progress::-webkit-progress-bar{background:var(--surface)}progress::-webkit-progress-value{background:var(--accent)}progress::-moz-progress-bar{background:var(--accent)}
+.layout{display:grid;grid-template-columns:minmax(225px,1fr) minmax(330px,1.75fr) minmax(220px,1fr);gap:15px;align-items:start}.panel{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}.right{display:grid;gap:15px}.hint{font-size:12px;line-height:1.55;margin:6px 0}form{display:grid;gap:9px;margin-top:20px}fieldset{border:0;padding:0;margin:0;min-width:0}legend,label{font-size:12px;font-weight:700;margin:5px 0;color:var(--text)}input,select,button{font:inherit;color:var(--text)}input:not([type=radio]),select{width:100%;background:var(--cell);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13px;min-width:0}#theme{width:auto;padding:8px 10px}#local-options,#ai-options{display:grid;gap:8px}.choices{display:grid;grid-template-columns:1fr 1fr;gap:7px}.choices label{position:relative;cursor:pointer;margin:0}.choices input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}.choices span{display:block;border:1px solid var(--line);padding:10px 8px;border-radius:10px;background:var(--cell)}.choices input:checked+span{border-color:var(--accent);background:var(--glow)}.choices input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}.choices small{display:block;font-size:10px;margin-top:4px}.choices b{font-size:12px}
+button{border:1px solid var(--line);background:var(--surface);border-radius:10px;font-size:12px;font-weight:750;padding:11px 12px;cursor:pointer;transition:transform .16s,background .16s,border-color .16s}button:not(:disabled):not([aria-disabled=true]):hover{border-color:var(--accent);transform:translateY(-1px)}button:not(:disabled):not([aria-disabled=true]):active{transform:scale(.97)}button:disabled{opacity:.45;cursor:not-allowed}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.primary{background:var(--accent);color:var(--ink);border-color:var(--accent);display:flex;justify-content:space-between;font-size:14px;padding:13px;margin-top:4px}.daily-card{margin-top:20px;padding:15px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,var(--glow),transparent)}.daily-card button{width:100%;margin-top:8px;text-align:left}.arena{position:relative;overflow:hidden}.arena-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.pill{font-size:11px;padding:5px 9px;background:var(--glow);color:var(--accent);border:1px solid var(--line);border-radius:99px;white-space:nowrap}.duel{display:flex;align-items:center;gap:7px;margin-top:18px}.duelist{display:flex;align-items:center;gap:7px;flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:9px;background:var(--cell)}.duelist.active{border-color:var(--accent);box-shadow:0 0 0 2px var(--glow)}.duelist div{flex:1;min-width:0}.duelist strong{display:block;font-size:12px;overflow-wrap:anywhere}.duelist small{font-size:8px;letter-spacing:.09em;display:block}.duelist b{font-size:20px}.symbol{font-size:32px;line-height:1;font-weight:800}.versus{font-size:9px;font-weight:800;color:var(--muted)}.status-row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:54px;font-size:13px;color:var(--muted);overflow-wrap:anywhere}#clock{color:var(--accent);font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}#timer-bar{margin-top:0}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:430px;margin:auto}.cell{aspect-ratio:1;display:grid;place-items:center;background:var(--cell);border:1px solid var(--line);border-radius:15px;font-size:clamp(40px,7vw,86px);font-weight:650;line-height:1;padding:0;position:relative}.cell[aria-disabled=true]{cursor:default}.cell.x,.cell.o{animation:pop .2s ease-out}.cell.winning{border-color:currentColor;background:var(--glow);box-shadow:inset 0 0 24px var(--glow)}.cell.suggested{border:2px dashed var(--accent);background:var(--glow)}.cell:not([aria-disabled=true]):empty:hover::after{content:"+";color:var(--muted);font-size:30px;font-weight:400}.actions{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;margin-top:16px}.board-foot{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;margin-top:10px}.link-btn{border:0;background:transparent;color:var(--muted);padding:5px 0}.result{margin-top:13px;border:1px solid var(--accent);background:var(--glow);border-radius:12px;padding:12px;display:grid;gap:3px}.result strong{font-size:18px;color:var(--accent);overflow-wrap:anywhere}.result span{font-size:12px;color:var(--muted)}.keyboard{margin-top:12px}.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.stat-grid div{background:var(--cell);border:1px solid var(--line);border-radius:11px;padding:11px}.stat-grid small{display:block;font-size:9px;letter-spacing:.1em;font-weight:700}.stat-grid b{font-size:25px;letter-spacing:-.05em}.streak{display:flex;justify-content:space-between;gap:8px;margin-top:14px;font-size:12px}.streak b{color:var(--accent)}.achievement{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.achievement:last-child{border:0;padding-bottom:0}.achievement>span{display:grid;place-items:center;border:1px solid var(--line);background:var(--cell);width:33px;height:33px;flex-shrink:0;border-radius:10px;color:var(--muted);font-size:19px}.achievement.earned>span{color:var(--accent);background:var(--glow);border-color:var(--accent)}.achievement strong,.achievement small{display:block;font-size:12px}.achievement small{font-size:10px}.history{margin-top:15px}.history-row{display:grid;grid-template-columns:1.4fr 1fr auto;gap:10px;border-top:1px solid var(--line);padding:10px 0;font-size:12px}.history-row:first-child{margin-top:12px}.history-row span{text-transform:capitalize}.rules{margin:18px 0;color:var(--muted);font-size:13px}.rules summary{cursor:pointer;font-weight:700}.rules p{margin:9px 0;max-width:850px}footer{font-size:12px;color:var(--muted);text-align:center}footer span{margin:0 7px}
+#confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}#confetti i{position:absolute;left:50%;top:48%;width:7px;height:12px;background:var(--accent);border-radius:2px;animation:confetti .8s ease-out both;animation-delay:calc(var(--i)*5ms)}#confetti i:nth-child(even){background:var(--o)}@keyframes confetti{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--drift),calc(100px + var(--i)*4px)) rotate(340deg)}}@keyframes pop{from{transform:scale(.92)}to{transform:scale(1)}}
+@media(max-width:1050px){.layout{grid-template-columns:minmax(210px,1fr) minmax(300px,1.65fr)}.right{grid-column:1/-1;grid-template-columns:1fr 1fr}}@media(max-width:650px){.top,main,footer{padding:14px}.top{flex-wrap:wrap}.hero{flex-direction:column;align-items:stretch;padding:22px 0}.level-card{min-width:0}.layout{grid-template-columns:minmax(0,1fr)}.right{grid-column:auto;grid-template-columns:1fr}.panel{padding:16px}.cell{font-size:clamp(48px,14vw,84px)}.keyboard{display:none}.github{padding:4px}.hero h1{font-size:clamp(42px,10vw,68px)}}@media(max-width:360px){.duelist{padding:5px;gap:4px}.duelist b{font-size:16px}.symbol{font-size:24px}.actions{gap:4px}.actions button{padding:9px 4px}.top nav{gap:4px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Compact, board-first layout. */
+body{background:var(--bg)}
+.top,main,footer{max-width:1120px;padding-inline:24px}
+.top{padding-block:14px}
+.hero{align-items:center;padding:20px 0 22px}
+.hero h1{font-size:clamp(36px,5vw,58px);letter-spacing:-.065em;margin:5px 0 6px}
+.hero .eyebrow{letter-spacing:.1em}
+.level-card{padding:12px 16px;min-width:200px}
+.layout{grid-template-columns:minmax(210px,.92fr) minmax(320px,1.62fr) minmax(190px,.83fr);gap:14px}
+.panel{padding:17px;border-radius:16px;box-shadow:none}
+.board{max-width:380px;gap:8px}
+.cell{border-radius:12px}
+.arena .status-row{min-height:46px}
+.arena .duel{margin-top:12px}
+.setup form{margin-top:12px}
+.daily-card{margin-top:12px}
+.history{margin-top:14px}
+@media(max-width:1000px){.layout{grid-template-columns:minmax(200px,1fr) minmax(300px,1.55fr)}.right{grid-column:1/-1;grid-template-columns:1fr 1fr}}
+@media(max-width:650px){.top,main,footer{padding-inline:14px}.hero{padding:15px 0;gap:12px;align-items:stretch}.hero h1{font-size:36px}.hero>div>p:last-child{font-size:13px}.level-card{min-width:0;padding:9px 12px}.level-card strong{font-size:19px}.level-card .eyebrow{margin-bottom:2px}.layout{grid-template-columns:minmax(0,1fr)}.arena{grid-row:1}.setup{grid-row:2}.right{grid-column:auto;grid-template-columns:1fr}.panel{padding:14px}.board{max-width:340px}.cell{font-size:clamp(44px,15vw,78px)}.duelist strong{font-size:12px}.hero .level-card small{font-size:10px}}
+
+</style>
+<!-- GRID:STYLE:END -->
+
 </head>
 <body>
 <header class="top"><a class="brand" href="./"><img src="assets/favicon.svg" width="36" height="36" alt=""><span>GRID<span class="accent">/</span>03<small>TIC TAC TOE ARCADE</small></span></a><nav aria-label="Utilities"><button id="sound" class="icon-btn" aria-pressed="false" title="Toggle sound">Sound off</button><label class="sr" for="theme">Color theme</label><select id="theme" aria-label="Color theme"><option value="night">Night</option><option value="light">Paper</option><option value="neon">Neon</option></select><a class="github" href="https://github.com/omkhalane/tic.tac.toe">GitHub ↗</a></nav></header>
 <main>
-<section class="hero"><div><p class="eyebrow"><span class="dot"></span> THE CLASSICS CLUB <span class="muted">/ 001</span></p><h1>Think ahead.<br><span class="accent">Make your mark.</span></h1><p>Small board. Big mind games. Find your next winning move.</p></div><div class="level-card"><div class="eyebrow">YOUR PROFILE <span id="level">LVL 01</span></div><strong id="xp">0 XP</strong><progress id="xp-progress" max="100" value="0" aria-label="Progress to next level"></progress><small id="xp-next">100 XP to next level</small></div></section>
+<section class="hero"><div><p class="eyebrow"><span class="dot"></span> TIC TAC TOE</p><h1>Tic Tac <span class="accent">Toe.</span></h1><p>Play against the computer or challenge a friend.</p></div><div class="level-card"><div class="eyebrow">YOUR PROFILE <span id="level">LVL 01</span></div><strong id="xp">0 XP</strong><progress id="xp-progress" max="100" value="0" aria-label="Progress to next level"></progress><small id="xp-next">100 XP to next level</small></div></section>
 <div class="layout">
-<aside class="panel setup"><p class="eyebrow">01 / GAME MODES</p><h2>Choose your arena.</h2><form id="setup">
+<aside class="panel setup"><p class="eyebrow">01 / GAME MODES</p><h2>Match settings</h2><form id="setup">
 <fieldset><legend>Opponent</legend><div class="choices"><label><input type="radio" name="mode" value="ai" checked><span><b>◉ &nbsp; vs AI</b><small>Solo play</small></span></label><label><input type="radio" name="mode" value="local"><span><b>◎ &nbsp; 2 players</b><small>Same device</small></span></label></div></fieldset>
 <label for="player-name">Your name</label><input id="player-name" maxlength="24" placeholder="Player 1" autocomplete="off">
 <div id="local-options" hidden><label for="opponent-name">Opponent name</label><input id="opponent-name" maxlength="24" placeholder="Player 2" autocomplete="off"></div>
 <div id="ai-options"><label for="difficulty">AI difficulty</label><select id="difficulty"><option value="easy">Easy · Rookie</option><option value="medium">Medium · Challenger</option><option value="hard">Hard · Strategist</option><option value="legend">Legend · Perfect play</option></select><p class="hint" id="mode-hint">Random legal moves.</p><label for="mark">Your mark</label><select id="mark"><option value="X">X · Play first</option><option value="O">O · Play second</option></select></div>
 <label for="format">Match format</label><select id="format"><option value="single">Classic · Single round</option><option value="best3">Series · First to 2 wins</option><option value="best5">Series · First to 3 wins</option><option value="blitz">Blitz · 10 seconds per turn</option></select>
-<button class="primary" type="submit">Start match <span>↗</span></button></form>
+<button class="primary" type="submit">Start match <span aria-hidden="true">→</span></button></form>
 <div class="daily-card"><p class="eyebrow">DAILY / BRAIN TEASER</p><h3>One move to win.</h3><p class="hint" id="daily-state">Find today's winning square. +25 XP.</p><button id="daily" type="button">Play daily puzzle →</button></div></aside>
-<section class="panel arena" aria-labelledby="arena-title"><div class="arena-head"><div><p class="eyebrow">02 / PLAYFIELD</p><h2 id="arena-title">The arena.</h2></div><span class="pill" id="mode-tag">Classic</span></div>
+<section class="panel arena" aria-labelledby="arena-title"><div class="arena-head"><div><p class="eyebrow">02 / PLAYFIELD</p><h2 id="arena-title">Play</h2></div><span class="pill" id="mode-tag">Classic</span></div>
 <div class="duel"><div class="duelist" id="x-duel"><span class="symbol x">×</span><div><small>X PLAYER</small><strong id="x-name">Player 1</strong></div><b id="x-score">0</b></div><span class="versus">VS</span><div class="duelist" id="o-duel"><span class="symbol o">○</span><div><small>O PLAYER</small><strong id="o-name">Computer</strong></div><b id="o-score">0</b></div></div>
-<div class="status-row"><p id="status" role="status" aria-live="polite">Choose your mode and start a match.</p><span id="clock" hidden aria-label="Seconds remaining"></span></div>
+<div class="status-row"><p id="status" role="status" aria-live="polite">Your move.</p><span id="clock" hidden aria-label="Seconds remaining"></span></div>
 <progress id="timer-bar" max="100" value="100" aria-label="Turn time remaining" hidden></progress>
 <div id="board" class="board" role="group" aria-label="Tic Tac Toe board"></div>
 <div id="result" class="result" hidden><strong id="result-title"></strong><span id="result-detail"></span></div>
-<div class="actions"><button id="undo" type="button" disabled title="Undo last turn">↶ Undo</button><button id="hint" type="button" disabled>✦ Hint</button><button id="restart" type="button" disabled>Next round</button></div>
+<div class="actions"><button id="undo" type="button" disabled title="Undo last turn (untimed only)">↶ Undo</button><button id="hint" type="button" disabled>✦ Hint</button><button id="restart" type="button" disabled>Next round</button></div>
 <div class="board-foot"><span id="round-info">Round 1 · Draws 0</span><button id="reset" type="button" class="link-btn" disabled>End match</button></div><p class="hint keyboard">Keyboard: 1–9 to place a mark · arrow keys to navigate the board.</p><div id="confetti" aria-hidden="true"></div></section>
-<aside class="right"><section class="panel stats"><p class="eyebrow">03 / PROGRESS</p><h2>Your record.</h2><p class="hint">Lifetime AI rounds on this device.</p><div class="stat-grid"><div><small>WINS</small><b id="wins">0</b></div><div><small>LOSSES</small><b id="losses">0</b></div><div><small>DRAWS</small><b id="draws">0</b></div><div><small>WIN RATE</small><b id="rate">0%</b></div></div><div class="streak"><span>✷ Best win streak</span><b id="streak">0</b></div></section>
-<section class="panel achievements"><p class="eyebrow">04 / COLLECTION</p><h2>Achievements.</h2><div id="badges"></div></section></aside>
+<aside class="right"><section class="panel stats"><p class="eyebrow">03 / PROGRESS</p><h2>Your record</h2><p class="hint">Lifetime AI rounds on this device.</p><div class="stat-grid"><div><small>WINS</small><b id="wins">0</b></div><div><small>LOSSES</small><b id="losses">0</b></div><div><small>DRAWS</small><b id="draws">0</b></div><div><small>WIN RATE</small><b id="rate">0%</b></div></div><div class="streak"><span>✷ Best win streak</span><b id="streak">0</b></div></section>
+<section class="panel achievements"><p class="eyebrow">04 / COLLECTION</p><h2>Achievements</h2><div id="badges"></div></section></aside>
 </div>
-<section class="panel history"><div class="arena-head"><div><p class="eyebrow">05 / ACTIVITY</p><h2>Recent rounds.</h2></div><button class="link-btn" id="clear-history" type="button">Clear progress</button></div><div id="history"></div></section>
+<section class="panel history"><div class="arena-head"><div><p class="eyebrow">05 / ACTIVITY</p><h2>Recent rounds</h2></div><button class="link-btn" id="clear-history" type="button">Clear progress</button></div><div id="history"></div></section>
 <details class="rules"><summary>How to play & game rules</summary><p>Complete any row, column or diagonal. X always opens. In a series, draws do not count toward the target; the first player to the target wins. Blitz gives each side 10 seconds per turn; timeouts lose the round. Undo and hints are available in untimed regular rounds only. The daily puzzle rotates at midnight UTC and awards XP once per date. AI wins award 10–60 XP depending on difficulty; draws award 3 XP. All progress stays in this browser.</p></details>
-<noscript>This game requires JavaScript.</noscript></main><footer>GRID/03 <span>•</span> Built by <a href="https://github.com/omkhalane">Om Khalane</a> <span>•</span> No accounts. Just good games.</footer>
+<noscript>This game requires JavaScript.</noscript></main><footer>Tic Tac Toe <span>•</span> Built by <a href="https://github.com/omkhalane">Om Khalane</a></footer>
+<!-- GRID:SCRIPTS:START -->
+<script>
+/* Pure game rules, shared by browser and Node tests. */
+const TicTacToe = (function makeEngine(){
+ const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+ const empty=()=>Array(9).fill("");
+ const available=b=>b.map((v,i)=>v===""?i:-1).filter(i=>i!==-1);
+ function outcome(b){for(const line of lines){if(b[line[0]]&&line.every(i=>b[i]===b[line[0]]))return {winner:b[line[0]],line};}return available(b).length?null:{winner:"draw",line:[]};}
+ function play(b,i,mark){if(!Number.isInteger(i)||i<0||i>8||b[i]!==""||outcome(b)||!["X","O"].includes(mark))return null;const copy=b.slice();copy[i]=mark;return copy;}
+ function immediate(b,mark){return available(b).find(i=>outcome(play(b,i,mark))?.winner===mark);}
+ function minimax(b,mark,depth=0){const result=outcome(b);if(result)return {score:result.winner==="O"?10-depth:result.winner==="X"?depth-10:0};let best={score:mark==="O"?-Infinity:Infinity};for(const i of available(b)){const score=minimax(play(b,i,mark),mark==="O"?"X":"O",depth+1).score;if(mark==="O"?score>best.score:score<best.score)best={index:i,score};}return best;}
+ function choose(b,mode,rng=Math.random){if(outcome(b))return null;const moves=available(b);const random=()=>moves[Math.floor(rng()*moves.length)];if(mode==="easy")return random();if(mode==="legend")return minimax(b,"O").index;const win=immediate(b,"O");if(win!==undefined)return win;const block=immediate(b,"X");if(block!==undefined)return block;if(mode==="hard"){if(b[4]==="")return 4;const corners=[0,2,6,8].filter(i=>b[i]==="");if(corners.length)return corners[Math.floor(rng()*corners.length)];}return random();}
+ return {lines,empty,available,outcome,play,choose,minimax};
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = TicTacToe;
+
+;
+/* Arcade formats, daily challenges and progression; no DOM dependencies. */
+const Arcade = (function arcade(){
+ const puzzles=[
+ {b:["X","X","","O","O","","","",""],answer:2},
+ {b:["O","X","","O","X","","","",""],answer:7},
+ {b:["X","O","O","","X","","","",""],answer:8},
+ {b:["O","","X","O","X","","","",""],answer:6},
+ {b:["X","","O","X","O","","","",""],answer:6},
+ {b:["O","O","X","","X","","","",""],answer:6},
+ {b:["","","O","X","X","","O","",""],answer:5}
+ ];
+ const dayKey=(date=new Date())=>date.toISOString().slice(0,10);
+ const puzzleFor=key=>puzzles[((Math.floor(Date.parse(key+"T00:00:00Z")/86400000)%puzzles.length)+puzzles.length)%puzzles.length];
+ const target=format=>({single:1,best3:2,best5:3,blitz:1}[format]||1);
+ const fresh=()=>({xp:0,wins:0,losses:0,draws:0,streak:0,best:0,local:0,puzzles:[],history:[]});
+ const points={easy:10,medium:20,hard:35,legend:60};
+ function reward(profile,entry){
+  const p={...profile,puzzles:[...profile.puzzles],history:[...profile.history]};
+  if(entry.type==="daily"){
+   if(!entry.solved||p.puzzles.includes(entry.day))return p;
+   p.puzzles=[...p.puzzles,entry.day].slice(-366);p.xp+=25;
+  }else if(entry.type==="local"){p.local++;}
+  else if(entry.type==="ai"){
+   if(entry.result==="win"){p.wins++;p.streak++;p.best=Math.max(p.best,p.streak);p.xp+=points[entry.difficulty]||10;}
+   else if(entry.result==="draw"){p.draws++;p.xp+=3;}
+   else{p.losses++;p.streak=0;}
+  }
+  p.history=[entry,...p.history].slice(0,20);return p;
+ }
+ const level=xp=>Math.floor(xp/100)+1;
+ const badges=p=>[{name:"First blood",desc:"Win an AI round",earned:p.wins>=1},{name:"On fire",desc:"Win 3 AI rounds in a row without a loss (draws keep the streak)",earned:p.best>=3},{name:"Rivalry",desc:"Finish 5 local rounds",earned:p.local>=5},{name:"Daily thinker",desc:"Solve 3 daily puzzles",earned:p.puzzles.length>=3},{name:"Grid master",desc:"Earn 500 XP",earned:p.xp>=500}];
+ return {puzzles,dayKey,puzzleFor,target,fresh,reward,level,badges};
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = Arcade;
+
+;
+/* Browser controller. All round transitions go through finish / startRound. */
+(()=>{
+"use strict";
+const E=TicTacToe,A=Arcade,$=id=>document.getElementById(id);
+const hints={easy:"Random legal moves.",medium:"Takes wins and blocks immediate threats.",hard:"Tactical play with center and corner preference.",legend:"Perfect minimax search. A draw is a victory of sorts."};
+const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback;}catch{return fallback;}};
+const save=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));}catch{}};
+let profile={...A.fresh(),...read("grid03-profile",{})};
+let prefs={theme:"night",sound:false,...read("grid03-prefs",{})};
+let state=E.empty(),moves=[],phase="idle",turn="X",mode="ai",difficulty="easy",human="X",format="single",names={X:"Player 1",O:"Computer"},score={X:0,O:0,draw:0},round=1,result=null,seriesDone=false,puzzle=null,day=null,aiTimer=null,tick=null,deadline=0,hintIndex=-1,audio=null,confettiTimer=null;
+const other=m=>m==="X"?"O":"X";
+const cells=Array.from({length:9},(_,i)=>{
+ const b=document.createElement("button");b.type="button";b.className="cell";b.addEventListener("click",()=>place(i));b.addEventListener("keydown",ev=>{const d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-3,ArrowDown:3}[ev.key];if(d!==undefined){ev.preventDefault();cells[(i+d+9)%9].focus();}});$("board").append(b);return b;
+});
+function cancel(){clearTimeout(aiTimer);clearInterval(tick);aiTimer=null;tick=null;deadline=0;}
+function stopConfetti(){clearTimeout(confettiTimer);$("confetti").replaceChildren();}
+function sound(kind){
+ if(!prefs.sound)return;
+ try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;audio??=new C();if(audio.state==="suspended")audio.resume().catch(()=>{});const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;o.type="sine";o.frequency.setValueAtTime(kind==="win"?660:kind==="loss"?180:turn==="X"?440:330,t);o.frequency.exponentialRampToValueAtTime(kind==="win"?990:220,t+.13);g.gain.setValueAtTime(.07,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.19);}catch{}
+}
+function celebrate(){stopConfetti();if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;for(let i=0;i<24;i++){const el=document.createElement("i");el.style.setProperty("--i",i);el.style.setProperty("--drift",(i%2?1:-1)*(35+i*7)+"px");$("confetti").append(el);}confettiTimer=setTimeout(stopConfetti,850);}
+function profileView(){
+ $("xp").textContent=profile.xp+" XP";$("level").textContent="LVL "+String(A.level(profile.xp)).padStart(2,"0");$("xp-progress").value=profile.xp%100;$("xp-next").textContent=(100-profile.xp%100)+" XP to next level";
+ for(const key of ["wins","losses","draws"])$(key).textContent=profile[key];
+ const total=profile.wins+profile.losses+profile.draws;$("rate").textContent=(total?Math.round(profile.wins/total*100):0)+"%";$("streak").textContent=profile.best;
+ $("daily-state").textContent=profile.puzzles.includes(A.dayKey())?"Today's reward collected. Replay for practice.":"Find today's winning square. +25 XP.";
+ $("badges").replaceChildren();for(const item of A.badges(profile)){const row=document.createElement("div");row.className="achievement"+(item.earned?" earned":"");const icon=document.createElement("span");icon.textContent=item.earned?"✦":"◇";const body=document.createElement("div"),name=document.createElement("strong"),desc=document.createElement("small");name.textContent=item.name;desc.textContent=item.desc;body.append(name,desc);row.append(icon,body);$("badges").append(row);}
+ $("history").replaceChildren();if(!profile.history.length){const p=document.createElement("p");p.className="hint";p.textContent="Your completed rounds will appear here."; $("history").append(p);}else for(const h of profile.history){const row=document.createElement("div");row.className="history-row";const name=document.createElement("strong"),detail=document.createElement("span"),time=document.createElement("small");name.textContent=h.type==="daily"?"Daily puzzle":h.type==="local"?"Local multiplayer":"vs AI · "+h.difficulty;detail.textContent=h.type==="daily"?"Solved":h.type==="local"?(h.result==="draw"?"Draw":h.result+" wins"):h.result;time.textContent=h.day;row.append(name,detail,time);$("history").append(row);}
+}
+function applyPrefs(){if(!["night","light","neon"].includes(prefs.theme))prefs.theme="night";document.documentElement.dataset.theme=prefs.theme;$("theme").value=prefs.theme;$("sound").textContent=prefs.sound?"Sound on":"Sound off";$("sound").setAttribute("aria-pressed",String(!!prefs.sound));save("grid03-prefs",prefs);}
+function setupView(){const local=document.querySelector('input[name="mode"]:checked').value==="local";$("local-options").hidden=!local;$("ai-options").hidden=local;$("mode-hint").textContent=hints[$("difficulty").value];}
+const playable=()=>phase==="turn"&&(mode==="local"||mode==="daily"||turn===human);
+function render(message){
+ const won=E.outcome(state);for(let i=0;i<9;i++){const b=cells[i],m=state[i];b.textContent=m==="X"?"×":m==="O"?"○":"";b.className="cell"+(m?" "+m.toLowerCase():"")+(won?.line.includes(i)?" winning":"")+(hintIndex===i?" suggested":"");b.setAttribute("aria-label","Row "+(Math.floor(i/3)+1)+", column "+(i%3+1)+": "+(m||"empty")+(hintIndex===i?", suggested move":""));b.setAttribute("aria-disabled",String(!playable()||!!m));}
+ if(message!==undefined)$("status").textContent=message;
+ for(const m of ["X","O"]){const l=m.toLowerCase();$(l+"-name").textContent=names[m];$(l+"-score").textContent=score[m];$(l+"-duel").classList.toggle("active",phase==="turn"&&turn===m);}
+ $("mode-tag").textContent=mode==="daily"?"Daily puzzle":(mode==="local"?"Local":difficulty[0].toUpperCase()+difficulty.slice(1))+" · "+({single:"Classic",best3:"First to 2",best5:"First to 3",blitz:"Blitz"}[format]);
+ $("round-info").textContent=mode==="daily"?"Find the winning move":"Round "+round+" · Draws "+score.draw+(format==="best3"||format==="best5"?" · Target "+A.target(format):"");
+ $("result").hidden=!result;if(result){$("result-title").textContent=result.title;$("result-detail").textContent=result.detail;}
+ $("restart").disabled=phase!=="finished";$("restart").textContent=mode==="daily"?"Try again":seriesDone?"Rematch":"Next round";
+ $("reset").disabled=phase==="idle";$("undo").disabled=phase!=="turn"||mode==="daily"||format==="blitz"||!moves.some(m=>mode==="local"||m.mark===human);
+ $("hint").disabled=!playable()||mode==="daily"||format==="blitz";$("clock").hidden=format!=="blitz"||phase!=="turn"||mode==="daily";$("timer-bar").hidden=$("clock").hidden;
+}
+function showTurn(){render(mode==="daily"?"Find the one move that wins.":mode==="ai"&&turn!==human?"Computer is thinking…":names[turn]+", your move.");}
+function startClock(){if(format!=="blitz"||mode==="daily")return;deadline=performance.now()+10000;const update=()=>{if(phase!=="turn")return;const ms=Math.max(0,deadline-performance.now());$("clock").textContent=Math.ceil(ms/1000)+"s";$("timer-bar").value=ms/100;if(ms===0)finish(other(turn),"timeout");};update();tick=setInterval(update,100);}
+function bestMove(b,mark){if(mark==="O")return E.choose(b,"legend");return E.choose(b.map(v=>v==="X"?"O":v==="O"?"X":""),"legend");}
+function aiMove(){if(phase!=="turn"||mode!=="ai"||turn===human)return;const adapted=turn==="O"?state:state.map(v=>v==="X"?"O":v==="O"?"X":"");const i=E.choose(adapted,difficulty);if(Number.isInteger(i))applyMove(i);}
+function beginTurn(){cancel();hintIndex=-1;showTurn();startClock();if(mode==="ai"&&turn!==human)aiTimer=setTimeout(aiMove,380);}
+function startRound(){cancel();stopConfetti();state=mode==="daily"?puzzle.b.slice():E.empty();moves=[];turn="X";phase="turn";hintIndex=-1;result=null;beginTurn();}
+function finish(winner,reason="board"){
+ if(phase!=="turn")return;cancel();phase="finished";hintIndex=-1;
+ if(mode==="daily"){
+  const solved=winner==="X";const already=profile.puzzles.includes(day);if(solved){profile=A.reward(profile,{type:"daily",day,solved:true});save("grid03-profile",profile);celebrate();}
+  result={title:solved?"Puzzle solved!":"Not quite.",detail:solved?(already?"Practice complete.":"Daily reward +25 XP."):"Try again and look for two X marks in a line."};sound(solved?"win":"loss");
+ }else{
+  score[winner]++;seriesDone=score.X>=A.target(format)||score.O>=A.target(format);
+  const outcome=winner==="draw"?"draw":winner===human?"win":"loss";
+  profile=A.reward(profile,{type:mode,result:mode==="local"?winner:outcome,difficulty,day:A.dayKey()});save("grid03-profile",profile);
+  result={title:winner==="draw"?"It's a draw!":names[winner]+(seriesDone?" wins the match!":" wins the round!"),detail:reason==="timeout"?names[other(winner)]+" ran out of time.":winner==="draw"?"No winner this round.":seriesDone?"Start a rematch or change your settings.":"Ready for the next round."};
+  if(winner!=="draw"&&(mode==="local"||winner===human)){celebrate();sound("win");}else if(winner!=="draw")sound("loss");
+ }
+ profileView();render(result.title);
+}
+function applyMove(i){
+ if(phase!=="turn")return;
+ if(format==="blitz"&&mode!=="daily"&&deadline&&performance.now()>=deadline){finish(other(turn),"timeout");return;}
+ const b=E.play(state,i,turn);if(!b)return;moves.push({i,mark:turn});state=b;sound("move");
+ if(mode==="daily"){finish(i===puzzle.answer?"X":"O");return;}
+ const end=E.outcome(state);if(end){finish(end.winner);return;}turn=other(turn);beginTurn();
+}
+function place(i){if(playable())applyMove(i);}
+$("setup").addEventListener("submit",ev=>{ev.preventDefault();mode=document.querySelector('input[name="mode"]:checked').value;difficulty=$("difficulty").value;human=mode==="local"?"X":$("mark").value;format=$("format").value;const p=$("player-name").value.trim()||"Player 1";names=mode==="local"?{X:p,O:$("opponent-name").value.trim()||"Player 2"}:human==="X"?{X:p,O:"Computer"}:{X:"Computer",O:p};score={X:0,O:0,draw:0};round=1;seriesDone=false;startRound();cells[0].focus();});
+$("setup").addEventListener("change",setupView);
+$("daily").addEventListener("click",()=>{mode="daily";format="single";human="X";day=A.dayKey();puzzle=A.puzzleFor(day);names={X:"You",O:"Puzzle"};score={X:0,O:0,draw:0};round=1;seriesDone=false;startRound();cells[0].focus();});
+$("restart").addEventListener("click",()=>{if(phase!=="finished")return;if(seriesDone){score={X:0,O:0,draw:0};round=1;seriesDone=false;}else if(mode!=="daily")round++;startRound();cells[0].focus();});
+$("reset").addEventListener("click",()=>{cancel();stopConfetti();phase="idle";state=E.empty();moves=[];result=null;hintIndex=-1;score={X:0,O:0,draw:0};round=1;seriesDone=false;mode="ai";format="single";names={X:"Player 1",O:"Computer"};render("Choose your mode and start a match.");});
+$("undo").addEventListener("click",()=>{if($("undo").disabled)return;let last=moves.pop();state[last.i]="";if(mode==="ai"){while(last.mark!==human&&moves.length){last=moves.pop();state[last.i]="";}}turn=last.mark;beginTurn();});
+$("hint").addEventListener("click",()=>{if($("hint").disabled)return;hintIndex=bestMove(state,turn);render("Hint: try the highlighted square.");});
+$("theme").addEventListener("change",()=>{prefs.theme=$("theme").value;applyPrefs();});
+$("sound").addEventListener("click",()=>{prefs.sound=!prefs.sound;applyPrefs();if(prefs.sound)sound("move");});
+$("clear-history").addEventListener("click",()=>{if(window.confirm("Clear all lifetime stats, XP, achievements and daily rewards on this device?")){profile=A.fresh();save("grid03-profile",profile);profileView();}});
+document.addEventListener("keydown",ev=>{if(ev.ctrlKey||ev.metaKey||ev.altKey||ev.repeat||/INPUT|SELECT|TEXTAREA/.test(ev.target.tagName)||ev.target.isContentEditable)return;if(/^[1-9]$/.test(ev.key)){ev.preventDefault();const i=Number(ev.key)-1;if(playable()){cells[i].focus();place(i);}}});
+applyPrefs();setupView();profileView();startRound();
+})();
+
+</script>
+<!-- GRID:SCRIPTS:END -->
 </body></html>

@@ -15,7 +15,7 @@
 
 ## Play
 
-Open `index.html` in a modern browser or run a local static server:
+Open the self-contained `index.html` in a modern browser or run a local static server:
 
 ```sh
 git clone https://github.com/omkhalane/tic.tac.toe.git
@@ -71,6 +71,8 @@ node --check arcade.js
 node --check script.js
 node --test tests/*.test.cjs
 ```
+
+After editing CSS or JavaScript, run `node tools/sync-page.cjs` to regenerate the embedded assets in `index.html`. CI checks that they match. This prevents old cached CSS or JavaScript from mixing with a newly deployed page.
 
 The tests cover winning lines, invalid moves, draws, tactical AI, exhaustive Legend defense, puzzle uniqueness, series targets and XP rewards. Browser checks also cover gameplay, settings, daily puzzles and turn transitions.
 

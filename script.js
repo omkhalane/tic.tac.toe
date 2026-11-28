@@ -80,5 +80,5 @@ $("theme").addEventListener("change",()=>{prefs.theme=$("theme").value;applyPref
 $("sound").addEventListener("click",()=>{prefs.sound=!prefs.sound;applyPrefs();if(prefs.sound)sound("move");});
 $("clear-history").addEventListener("click",()=>{if(window.confirm("Clear all lifetime stats, XP, achievements and daily rewards on this device?")){profile=A.fresh();save("grid03-profile",profile);profileView();}});
 document.addEventListener("keydown",ev=>{if(ev.ctrlKey||ev.metaKey||ev.altKey||ev.repeat||/INPUT|SELECT|TEXTAREA/.test(ev.target.tagName)||ev.target.isContentEditable)return;if(/^[1-9]$/.test(ev.key)){ev.preventDefault();const i=Number(ev.key)-1;if(playable()){cells[i].focus();place(i);}}});
-applyPrefs();setupView();profileView();render("Choose your mode and start a match.");
+applyPrefs();setupView();profileView();startRound();
 })();
